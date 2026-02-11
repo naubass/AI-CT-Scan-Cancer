@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Life Line AI - Cancer Detection</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Poppins (Agar mirip referensi) -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons (Ikon modern) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        medical: {
+                            primary: '#2DD4BF', // Teal mirip gambar
+                            secondary: '#14B8A6', // Teal gelap
+                            accent: '#FBBF24', // Kuning/Amber mirip gambar
+                            dark: '#1F2937'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        .hero-bg {
+            background: linear-gradient(135deg, #f0fdfa 0%, #e0f2fe 100%);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-slate-800 font-sans">
+
+    <!-- Navbar -->
+    <nav class="bg-white py-4 px-6 shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <!-- Logo -->
+            <div class="flex items-center gap-3">
+                <div class="bg-medical-primary text-white p-2 rounded-lg">
+                    <i class="ph-fill ph-heartbeat text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold tracking-tight text-slate-800 leading-none">LIFE LINE</h1>
+                    <span class="text-[10px] text-gray-500 tracking-widest uppercase">AI Radiologi</span>
+                </div>
+            </div>
+
+            <!-- Menu (Desktop) -->
+            <div class="hidden md:flex gap-8 text-sm font-semibold text-gray-500">
+                <a href="#" class="text-medical-secondary">HOME</a>
+                <a href="#" class="hover:text-medical-secondary transition">ABOUT US</a>
+                <a href="#" class="hover:text-medical-secondary transition">SERVICES</a>
+                <a href="#" class="hover:text-medical-secondary transition">CONTACT</a>
+            </div>
+
+            <!-- Search / Action -->
+            <div class="hidden md:block">
+                <button class="text-gray-400 hover:text-medical-primary text-xl">
+                    <i class="ph ph-magnifying-glass"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero-bg min-h-[90vh] relative overflow-hidden flex flex-col justify-center">
+        <!-- Decorative Circle Background -->
+        <div class="absolute -right-20 top-20 w-[500px] h-[500px] bg-medical-primary/10 rounded-full blur-3xl"></div>
+        <div class="absolute left-0 bottom-0 w-[300px] h-[300px] bg-medical-accent/10 rounded-full blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center relative z-10 w-full py-12 md:py-0">
+            
+            <!-- Left Side: Text -->
+            <div class="space-y-6 text-center md:text-left">
+                <div class="inline-flex items-center gap-2">
+                    <span class="bg-medical-primary text-white text-xs font-bold px-2 py-1 uppercase tracking-wider">Medical</span>
+                    <span class="bg-medical-secondary text-white text-xs font-bold px-2 py-1 uppercase tracking-wider">AI Technology</span>
+                </div>
+                
+                <h1 class="text-4xl md:text-6xl font-bold text-slate-900 leading-tight">
+                    TOTAL HEALTH <br>
+                    <span class="text-medical-primary">CARE SOLUTION</span>
+                </h1>
+                
+                <p class="text-gray-500 leading-relaxed max-w-lg mx-auto md:mx-0">
+                    Sistem deteksi dini kanker paru-paru berbasis kecerdasan buatan (AI). 
+                    Unggah hasil CT-Scan Anda untuk mendapatkan analisis instan dengan tingkat akurasi tinggi.
+                </p>
+
+                <div class="flex flex-wrap gap-4 justify-center md:justify-start pt-4">
+                    <button onclick="document.getElementById('file-input').click()" class="bg-medical-primary hover:bg-teal-600 text-white font-semibold py-3 px-8 rounded-full shadow-lg shadow-teal-500/30 transition transform hover:-translate-y-1">
+                        Mulai Analisa
+                    </button>
+                    <button class="border-2 border-medical-primary text-medical-primary font-semibold py-3 px-8 rounded-full hover:bg-teal-50 transition">
+                        Pelajari Cara Kerja
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Side: The Upload Card (Replacing the Doctor Image) -->
+            <div class="relative">
+                <div class="glass-panel p-8 rounded-3xl shadow-2xl border border-white/50 relative overflow-hidden group">
+                    <!-- Header Card -->
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-800">Upload CT-Scan</h3>
+                            <p class="text-xs text-gray-500">Supported files: JPG, PNG</p>
+                        </div>
+                        <div class="w-10 h-10 bg-teal-50 rounded-full flex items-center justify-center text-medical-primary">
+                            <i class="ph-fill ph-cloud-arrow-up text-xl"></i>
+                        </div>
+                    </div>
+
+                    <!-- Drop Zone -->
+                    <div id="drop-area" class="border-2 border-dashed border-teal-200 bg-teal-50/50 rounded-2xl h-64 flex flex-col items-center justify-center cursor-pointer hover:bg-teal-50 hover:border-medical-primary transition relative group-hover:shadow-inner">
+                        <input type="file" id="file-input" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" accept="image/*">
+                        
+                        <!-- Default State -->
+                        <div id="upload-placeholder" class="text-center space-y-3 p-6">
+                            <div class="w-16 h-16 bg-white rounded-full shadow-sm flex items-center justify-center mx-auto text-medical-primary">
+                                <i class="ph-duotone ph-scan text-3xl"></i>
+                            </div>
+                            <p class="text-sm font-medium text-slate-600">Klik atau drag file ke sini</p>
+                        </div>
+
+                        <!-- Preview State -->
+                        <img id="image-preview" class="hidden w-full h-full object-cover rounded-2xl p-1" alt="Preview">
+                    </div>
+
+                    <!-- Action Button & Loading -->
+                    <div class="mt-6">
+                        <button id="analyze-btn" class="w-full bg-slate-800 text-white py-4 rounded-xl font-semibold hidden hover:bg-slate-900 transition flex items-center justify-center gap-2">
+                            <i class="ph-bold ph-stethoscope"></i> Analisa Sekarang
+                        </button>
+                        
+                        <!-- Loading Bar -->
+                        <div id="loading" class="hidden space-y-2">
+                            <div class="flex justify-between text-xs font-semibold text-medical-primary">
+                                <span>Menganalisa Struktur Paru...</span>
+                                <span class="animate-pulse">Processing...</span>
+                            </div>
+                            <div class="h-2 bg-gray-100 rounded-full overflow-hidden">
+                                <div class="h-full bg-medical-primary animate-[progress_1.5s_ease-in-out_infinite] w-full origin-left"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Result Modal / Card Overlay (Muncul setelah analisa) -->
+                <div id="result-overlay" class="absolute inset-0 bg-white rounded-3xl p-8 shadow-2xl z-20 hidden flex flex-col items-center justify-center text-center transition-all duration-500">
+                    <div id="result-icon-bg" class="w-20 h-20 rounded-full flex items-center justify-center mb-4 text-4xl shadow-lg transform transition-transform hover:scale-110">
+                        <span id="result-icon"></span>
+                    </div>
+                    <h2 class="text-xs uppercase tracking-widest font-bold text-gray-400 mb-1">Hasil Diagnosa AI</h2>
+                    <h3 id="result-title" class="text-2xl font-bold text-slate-800 mb-2"></h3>
+                    <p id="result-desc" class="text-sm text-gray-600 mb-6 leading-relaxed"></p>
+                    
+                    <div class="w-full bg-gray-100 rounded-full h-3 mb-1">
+                        <div id="confidence-bar" class="h-full rounded-full transition-all duration-1000" style="width: 0%"></div>
+                    </div>
+                    <div class="flex justify-between w-full text-xs font-bold text-gray-400 mb-6">
+                        <span>Confidence Score</span>
+                        <span id="confidence-score">0%</span>
+                    </div>
+
+                    <button onclick="resetUI()" class="text-sm text-gray-500 hover:text-medical-primary font-semibold underline decoration-2 underline-offset-4">
+                        Analisa Gambar Lain
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features / Footer Cards (Mirip Gambar) -->
+    <div class="max-w-7xl mx-auto px-6 -mt-16 relative z-20 pb-20">
+        <div class="grid md:grid-cols-3 shadow-2xl rounded-tr-[3rem] rounded-bl-[3rem] overflow-hidden">
+            <!-- Card 1: Teal -->
+            <div class="bg-medical-primary p-10 text-white group hover:bg-[#25bda9] transition cursor-pointer">
+                <div class="mb-4 text-4xl opacity-80 group-hover:scale-110 transition-transform origin-left">
+                    <i class="ph-duotone ph-brain"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-2 uppercase">AI Analysis</h3>
+                <p class="text-teal-50 text-sm leading-relaxed opacity-90">
+                    Menggunakan algoritma ResNet50 yang telah dilatih dengan ribuan citra medis untuk akurasi tinggi.
+                </p>
+                <a href="#" class="inline-block mt-4 text-xs font-bold uppercase tracking-widest border-b border-white/30 pb-1 hover:border-white">Read More</a>
+            </div>
+
+            <!-- Card 2: Amber/Yellow (Accent) -->
+            <div class="bg-medical-accent p-10 text-slate-800 group hover:bg-[#f3b51e] transition cursor-pointer relative">
+                <div class="mb-4 text-4xl opacity-80 group-hover:scale-110 transition-transform origin-left">
+                    <i class="ph-duotone ph-lightning"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-2 uppercase">Instant Result</h3>
+                <p class="text-slate-700 text-sm leading-relaxed opacity-90">
+                    Pemrosesan data real-time. Dapatkan hasil klasifikasi kondisi paru-paru dalam hitungan detik.
+                </p>
+                <a href="#" class="inline-block mt-4 text-xs font-bold uppercase tracking-widest border-b border-slate-800/30 pb-1 hover:border-slate-800">Read More</a>
+            </div>
+
+            <!-- Card 3: Teal -->
+            <div class="bg-medical-primary p-10 text-white group hover:bg-[#25bda9] transition cursor-pointer">
+                <div class="mb-4 text-4xl opacity-80 group-hover:scale-110 transition-transform origin-left">
+                    <i class="ph-duotone ph-shield-check"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-2 uppercase">Privacy First</h3>
+                <p class="text-teal-50 text-sm leading-relaxed opacity-90">
+                    Data Anda diproses secara aman. Kami mengutamakan privasi pasien dalam setiap diagnosa.
+                </p>
+                <a href="#" class="inline-block mt-4 text-xs font-bold uppercase tracking-widest border-b border-white/30 pb-1 hover:border-white">Read More</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tailwind Custom Animation -->
+    <style>
+        @keyframes progress {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+    </style>
+    
+    <script src="script.js"></script>
+</body>
+</html>
